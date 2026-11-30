@@ -62,7 +62,7 @@ export default function HummingbirdStatus() {
   return (
     <div class="rounded-2xl border-2 border-emerald-100 bg-white shadow-lg overflow-hidden">
       <div class="bg-gradient-to-r from-emerald-600 to-emerald-500 px-6 py-4">
-        <h3 class="text-white font-bold text-lg font-[DM_Sans]">Are Hummingbirds in Your Area?</h3>
+        <h3 class="text-white font-bold text-lg font-heading">Are Hummingbirds in Your Area?</h3>
         <p class="text-emerald-100 text-sm mt-1">Find out what's happening with hummingbird activity near you</p>
       </div>
 
@@ -124,7 +124,7 @@ export default function HummingbirdStatus() {
             <div class="flex items-start gap-3">
               <span class="text-2xl mt-0.5">{colors.icon}</span>
               <div>
-                <h4 class={`font-bold text-lg ${colors.accent} font-[DM_Sans]`}>{status.title}</h4>
+                <h4 class={`font-bold text-lg ${colors.accent} font-heading`}>{status.title}</h4>
                 <p class="text-gray-700 mt-1 text-sm leading-relaxed">{status.message}</p>
                 {region && (
                   <p class="text-xs text-gray-500 mt-3">
