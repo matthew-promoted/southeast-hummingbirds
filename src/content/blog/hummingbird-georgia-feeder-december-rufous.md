@@ -94,7 +94,7 @@ The first winter Rufous east of the Mississippi was at Charleston, South Carolin
 
 After the 1970s, more people could name a Rufous. From 1988, the Sargents asked homeowners to leave feeders up, and detection rose by an unknown amount. Other western species got the same attention and did not surge: two Anna's, four Calliope, four Buff-bellied, and eight Allen's in the years with more than 1,500 Rufous, and 34 Black-chinned from 1988 to 1995, with no upward trend. Hill, Sargent, and Sargent argued that yards, winter flowers, insects, and feeders had made the Southeast usable. The cause could be a learned route, a genetic change in direction, or birds that reached Mexico and then wandered northeast.
 
-[Operation RubyThroat](https://www.rubythroat.org/ResearchHummerVagrantMain.html) says the East sees Rufous more regularly, perhaps because more feeders stay up. [Project FeederWatch](https://feederwatch.org/learn/articles/hummingbirds-in-winter/) says banders take dozens each winter, and a true increase is still uncertain because more people are looking. [Audubon](https://www.audubon.org/magazine/rufous-hummingbirds-turning-unusual-places) quotes LSU's Van Remsen, "We've set the table for them," on feeders, gardens, and milder winters, and quotes Bob Sargent saying the birds may have been overlooked for decades. Remsen calls a climate explanation tenuous, a thin case.
+The East sees Rufous more regularly, perhaps because more feeders stay up, [Operation RubyThroat](https://www.rubythroat.org/ResearchHummerVagrantMain.html) says. Banders take dozens each winter, and a true increase is still uncertain because more people are looking, [Project FeederWatch](https://feederwatch.org/learn/articles/hummingbirds-in-winter/) says. [Audubon](https://www.audubon.org/magazine/rufous-hummingbirds-turning-unusual-places) quotes LSU's Van Remsen, "We've set the table for them," on feeders, gardens, and milder winters, and quotes Bob Sargent saying the birds may have been overlooked for decades. Remsen calls a climate explanation a thin case.
 
 ## When do Rufous Hummingbirds arrive, and when do they leave?
 
@@ -131,7 +131,7 @@ After the 1970s, more people could name a Rufous. From 1988, the Sargents asked 
 </table>
 </div>
 
-Hill, Sargent, and Sargent could not find a late-winter movement back up the Gulf, and they left the route off the winter grounds unknown. The [migration guide](/migration) is the Ruby-throated calendar. The [seasonal calendar](/seasonal-calendar) covers the winter months, when a Rufous is the bird to expect.
+Hill, Sargent, and Sargent could not find a late-winter movement back up the Gulf. The route off the winter grounds is unknown. The [migration guide](/migration) is the Ruby-throated calendar. The [seasonal calendar](/seasonal-calendar) covers the winter months, when a Rufous is the bird to expect.
 
 ## How do Rufous Hummingbirds handle a freeze?
 
