@@ -24,7 +24,7 @@ export default function NectarFreshness() {
   return (
     <div class="rounded-2xl border border-emerald-100 bg-white shadow-md overflow-hidden">
       <div class="bg-gradient-to-r from-ruby to-ruby-light px-6 py-4">
-        <h3 class="text-white font-bold text-lg font-[DM_Sans]">When Should I Change My Nectar?</h3>
+        <h3 class="text-white font-bold text-lg font-heading">When Should I Change My Nectar?</h3>
         <p class="text-red-100 text-sm mt-1">Nectar spoils faster in warm weather</p>
       </div>
 
@@ -42,7 +42,7 @@ export default function NectarFreshness() {
               onInput={(e) => setTemp(Number((e.target as HTMLInputElement).value))}
               class="flex-1 accent-ruby"
             />
-            <span class="text-2xl font-bold text-navy min-w-[4rem] text-right font-[DM_Sans]">{temp}°F</span>
+            <span class="text-2xl font-bold text-navy min-w-[4rem] text-right font-heading">{temp}°F</span>
           </div>
           <div class="flex justify-between text-xs text-gray-400 mt-1">
             <span>40°F</span>
@@ -51,7 +51,7 @@ export default function NectarFreshness() {
         </div>
 
         <div class={`${currentRange.bg} rounded-xl p-5 text-center`}>
-          <div class={`text-2xl font-bold ${currentRange.color} font-[DM_Sans]`}>
+          <div class={`text-2xl font-bold ${currentRange.color} font-heading`}>
             {currentRange.changeDays}
           </div>
           <p class="text-sm text-gray-600 mt-2">

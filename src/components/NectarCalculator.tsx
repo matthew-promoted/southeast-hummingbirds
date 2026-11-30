@@ -28,7 +28,7 @@ export default function NectarCalculator() {
   return (
     <div class="rounded-2xl border border-emerald-100 bg-white shadow-md overflow-hidden">
       <div class="bg-gradient-to-r from-emerald-600 to-emerald-500 px-6 py-4">
-        <h3 class="text-white font-bold text-lg font-[DM_Sans]">Nectar Recipe Calculator</h3>
+        <h3 class="text-white font-bold text-lg font-heading">Nectar Recipe Calculator</h3>
         <p class="text-emerald-100 text-sm mt-1">Always use a 4:1 ratio of water to plain white sugar</p>
       </div>
 
@@ -69,11 +69,11 @@ export default function NectarCalculator() {
 
         <div class="grid grid-cols-2 gap-4">
           <div class="bg-blue-50 rounded-xl p-4 text-center">
-            <div class="text-3xl font-bold text-blue-700 font-[DM_Sans]">{cups}</div>
+            <div class="text-3xl font-bold text-blue-700 font-heading">{cups}</div>
             <div class="text-sm text-blue-600 mt-1">{cups === 1 ? 'cup' : 'cups'} water</div>
           </div>
           <div class="bg-amber-50 rounded-xl p-4 text-center">
-            <div class="text-3xl font-bold text-amber-700 font-[DM_Sans]">{formatFraction(sugar)}</div>
+            <div class="text-3xl font-bold text-amber-700 font-heading">{formatFraction(sugar)}</div>
             <div class="text-sm text-amber-600 mt-1">{sugar <= 1 ? 'cup' : 'cups'} sugar</div>
           </div>
         </div>
