@@ -22,5 +22,5 @@ export function formatBlogDate(date: Date): string {
 }
 
 export function postHref(id: string): string {
-  return `/blog/${id}`;
+  return `/blog/${id}/`;
 }

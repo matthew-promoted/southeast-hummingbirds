@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { guideCrumbs } from '../lib/urls.mjs';
 import { feeders, cleaningProtocol } from '../data/feeders';
 
 const title = 'Best Hummingbird Feeders 2026 — Expert Reviews | Southeast Hummingbirds';
@@ -47,7 +48,7 @@ function renderStars(count: number): string[] {
 }
 ---
 
-<BaseLayout title={title} description={description} schema={schema}>
+<BaseLayout title={title} description={description} schema={schema} breadcrumbs={guideCrumbs('Best Feeders', '/feeders/')}>
   <!-- Breadcrumbs -->
   <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <ol class="flex items-center gap-2 text-sm text-gray-500">

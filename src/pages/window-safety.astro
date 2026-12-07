@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { guideCrumbs } from '../lib/urls.mjs';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -100,6 +101,7 @@ const sources = [
   title="Prevent Hummingbird Window Strikes | Southeast Hummingbirds"
   description="Protect hummingbirds from window collisions. The 3-foot / 30-foot rule, proven solutions, and window-mount feeders."
   schema={schema}
+  breadcrumbs={guideCrumbs('Window Safety', '/window-safety/')}
 >
   <!-- Breadcrumbs -->
   <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">

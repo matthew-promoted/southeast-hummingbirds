@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { guideCrumbs } from '../lib/urls.mjs';
 import { topTierPlants, midTierPlants, shrubs, bloomCalendar } from '../data/plants';
 
 const schema = {
@@ -52,6 +53,7 @@ const plantColors: Record<string, string> = {
   title="Native Plants for Hummingbirds — Southeast US | Southeast Hummingbirds"
   description="Native plants that attract hummingbirds in Georgia, Florida, South Carolina, and Alabama. Plant for continuous blooms March through October."
   schema={schema}
+  breadcrumbs={guideCrumbs('Native Plants', '/native-plants/')}
 >
   <!-- Breadcrumbs -->
   <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">

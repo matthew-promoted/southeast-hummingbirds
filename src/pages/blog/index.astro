@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatBlogDate, getBlogPosts, postHref } from '../../lib/blog';
+import { guideCrumbs } from '../../lib/urls.mjs';
 
 const posts = await getBlogPosts();
 ---
@@ -8,6 +9,7 @@ const posts = await getBlogPosts();
 <BaseLayout
   title="Blog | Southeast Hummingbirds"
   description="Notes on attracting, feeding, and identifying hummingbirds in Georgia, Florida, South Carolina, and Alabama."
+  breadcrumbs={guideCrumbs('Blog', '/blog/')}
 >
   <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <ol class="flex items-center gap-2 text-sm text-gray-500">

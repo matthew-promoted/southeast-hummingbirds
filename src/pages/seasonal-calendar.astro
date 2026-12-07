@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { guideCrumbs } from '../lib/urls.mjs';
 import { seasonalCalendar } from '../data/calendar';
 
 const schema = {
@@ -55,6 +56,7 @@ const sources = [
   title="Hummingbird Seasonal Calendar — Month by Month Guide | Southeast Hummingbirds"
   description="Month-by-month guide to hummingbird activity, feeding, and maintenance in the Southeast US."
   schema={schema}
+  breadcrumbs={guideCrumbs('Seasonal Calendar', '/seasonal-calendar/')}
 >
   <!-- Breadcrumbs -->
   <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">

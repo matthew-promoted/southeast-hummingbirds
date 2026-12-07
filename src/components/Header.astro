@@ -3,13 +3,13 @@ import { Image } from 'astro:assets';
 import logoImg from '../images/hummingbird-logo-sm.png';
 
 const navLinks = [
-  { href: '/migration', label: 'Migration' },
-  { href: '/species', label: 'Species' },
-  { href: '/feeders', label: 'Feeders' },
-  { href: '/nectar', label: 'Nectar' },
-  { href: '/native-plants', label: 'Plants' },
-  { href: '/seasonal-calendar', label: 'Calendar' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/migration/', label: 'Migration' },
+  { href: '/species/', label: 'Species' },
+  { href: '/feeders/', label: 'Feeders' },
+  { href: '/nectar/', label: 'Nectar' },
+  { href: '/native-plants/', label: 'Plants' },
+  { href: '/seasonal-calendar/', label: 'Calendar' },
+  { href: '/blog/', label: 'Blog' },
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -81,9 +81,9 @@ function isActive(href: string) {
           </a>
         ))}
         <div class="border-t border-mint-dark mt-2 pt-2 flex flex-col gap-1">
-          <a href="/feeder-placement" class="px-3 py-2.5 rounded-lg text-sm text-navy hover:text-emerald-brand hover:bg-mint/50 transition-colors">Feeder Placement</a>
-          <a href="/pest-control" class="px-3 py-2.5 rounded-lg text-sm text-navy hover:text-emerald-brand hover:bg-mint/50 transition-colors">Pest Control</a>
-          <a href="/window-safety" class="px-3 py-2.5 rounded-lg text-sm text-navy hover:text-emerald-brand hover:bg-mint/50 transition-colors">Window Safety</a>
+          <a href="/feeder-placement/" class="px-3 py-2.5 rounded-lg text-sm text-navy hover:text-emerald-brand hover:bg-mint/50 transition-colors">Feeder Placement</a>
+          <a href="/pest-control/" class="px-3 py-2.5 rounded-lg text-sm text-navy hover:text-emerald-brand hover:bg-mint/50 transition-colors">Pest Control</a>
+          <a href="/window-safety/" class="px-3 py-2.5 rounded-lg text-sm text-navy hover:text-emerald-brand hover:bg-mint/50 transition-colors">Window Safety</a>
         </div>
       </div>
     </div>

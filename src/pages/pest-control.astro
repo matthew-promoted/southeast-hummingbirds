@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { guideCrumbs } from '../lib/urls.mjs';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -140,6 +141,7 @@ const productRecommendations = [
   title="Hummingbird Feeder Pest Control — Ants, Bees & Wasps | Southeast Hummingbirds"
   description="Keep ants, bees, and wasps away from your hummingbird feeders. Chemical-free solutions ranked by effectiveness."
   schema={schema}
+  breadcrumbs={guideCrumbs('Pest Control', '/pest-control/')}
 >
   <!-- Breadcrumbs -->
   <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
@@ -448,15 +450,15 @@ const productRecommendations = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="font-heading text-center text-white">Related Guides</h2>
       <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <a href="/feeder-placement" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+        <a href="/feeder-placement/" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
           <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-light transition-colors">Feeder Placement</h3>
           <p class="mt-2 text-white/60 text-sm">Optimal positioning, dealing with territorial males, and seasonal strategies.</p>
         </a>
-        <a href="/feeders" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+        <a href="/feeders/" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
           <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-light transition-colors">Best Feeders</h3>
           <p class="mt-2 text-white/60 text-sm">Expert-tested feeder recommendations ranked by ease of cleaning.</p>
         </a>
-        <a href="/nectar" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+        <a href="/nectar/" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
           <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-light transition-colors">Nectar Recipe</h3>
           <p class="mt-2 text-white/60 text-sm">The only recipe you need, plus what to never use in your feeders.</p>
         </a>
