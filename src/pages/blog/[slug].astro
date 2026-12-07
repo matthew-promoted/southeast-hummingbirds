@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatBlogDate, getBlogPosts, type BlogPost } from '../../lib/blog';
+import { postImageUrls } from '../../lib/post-images';
+import { canonicalHref } from '../../lib/urls.mjs';
 
 export async function getStaticPaths() {
   const posts = await getBlogPosts();
@@ -18,11 +20,17 @@ interface Props {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const origin = Astro.site?.origin ?? 'https://southernhummers.com';
-const pageUrl = new URL(Astro.url.pathname, Astro.site ?? origin).href;
+const pageUrl = canonicalHref(Astro.url.pathname, Astro.site ?? origin);
 const published = post.data.pubDate;
 const updated = post.data.updatedDate;
 const showUpdated = updated != null && updated.toISOString().slice(0, 10) !== published.toISOString().slice(0, 10);
 const faq = post.data.faq ?? [];
+const images = await postImageUrls(post.body, Astro.site ?? origin);
+const publisher = {
+  '@type': 'Organization',
+  name: 'Southeast Hummingbirds',
+  url: origin,
+};
 
 const blogPosting = {
   '@context': 'https://schema.org',
@@ -30,20 +38,15 @@ const blogPosting = {
   headline: post.data.title,
   description: post.data.description,
   datePublished: published.toISOString(),
-  dateModified: (updated ?? published).toISOString(),
+  ...(updated ? { dateModified: updated.toISOString() } : {}),
   url: pageUrl,
-  mainEntityOfPage: pageUrl,
-  image: new URL('/images/og-card.png', Astro.site ?? origin).href,
-  author: {
-    '@type': 'Organization',
-    name: 'Southeast Hummingbirds',
-    url: origin,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': pageUrl,
   },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Southeast Hummingbirds',
-    url: origin,
-  },
+  ...(images.length > 0 ? { image: images.length === 1 ? images[0] : images } : {}),
+  author: publisher,
+  publisher,
   ...(post.data.tags?.length ? { keywords: post.data.tags.join(', ') } : {}),
 };
 
@@ -69,6 +72,11 @@ if (faq.length > 0) {
   description={post.data.description}
   schema={schemas}
   ogType="article"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: post.data.title, path: `/blog/${post.id}/` },
+  ]}
 >
   <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
@@ -81,7 +89,7 @@ if (faq.length > 0) {
         </svg>
       </li>
       <li>
-        <a href="/blog" class="hover:text-emerald-brand transition-colors">Blog</a>
+        <a href="/blog/" class="hover:text-emerald-brand transition-colors">Blog</a>
       </li>
       <li aria-hidden="true">
         <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -1,19 +1,39 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { canonicalHref } from '../lib/urls.mjs';
 import '../styles/global.css';
+
+interface Crumb {
+  name: string;
+  path: string;
+}
 
 interface Props {
   title: string;
   description: string;
   schema?: object | object[];
   ogType?: string;
+  breadcrumbs?: Crumb[];
 }
 
-const { title, description, schema, ogType = 'website' } = Astro.props;
+const { title, description, schema, ogType = 'website', breadcrumbs } = Astro.props;
 const schemas = schema == null ? [] : Array.isArray(schema) ? schema : [schema];
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = canonicalHref(Astro.url.pathname, Astro.site);
 const rssURL = new URL('/rss.xml', Astro.site);
+const breadcrumbSchema = breadcrumbs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.name,
+        item: canonicalHref(crumb.path, Astro.site),
+      })),
+    }
+  : null;
+const jsonLd = breadcrumbSchema ? [...schemas, breadcrumbSchema] : schemas;
 ---
 
 <!doctype html>
@@ -47,7 +67,7 @@ const rssURL = new URL('/rss.xml', Astro.site);
     <script is:inline defer data-site="southern-hummers" src="https://statsngraphs.lol/s.js"></script>
     <title>{title}</title>
 
-    {schemas.map((item) => (
+    {jsonLd.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item).replace(/</g, '\\u003c')} />
     ))}
   </head>
