@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { canonicalHref, guideCrumbs } from '../lib/urls.mjs';
+
+const description =
+  'Southern Hummers is a free hummingbird guide for backyard birders in Georgia, Florida, South Carolina, and Alabama.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Southern Hummers',
+  description,
+  url: canonicalHref('/about/', Astro.site),
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Matthew',
+  },
+};
+
+const guides = [
+  { href: '/migration/', label: 'Migration timing' },
+  { href: '/species/', label: 'Species' },
+  { href: '/feeders/', label: 'Feeders' },
+  { href: '/nectar/', label: 'Nectar' },
+  { href: '/native-plants/', label: 'Native plants' },
+  { href: '/blog/', label: 'Blog' },
+];
+---
+
+<BaseLayout
+  title="About Southern Hummers"
+  description={description}
+  schema={schema}
+  breadcrumbs={guideCrumbs('About', '/about/')}
+>
+  <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <ol class="flex items-center gap-2 text-sm text-gray-500">
+      <li>
+        <a href="/" class="hover:text-emerald-brand transition-colors">Home</a>
+      </li>
+      <li aria-hidden="true">
+        <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </li>
+      <li>
+        <span class="text-navy font-medium" aria-current="page">About</span>
+      </li>
+    </ol>
+  </nav>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 md:pt-12 md:pb-20">
+    <div class="max-w-3xl">
+      <h1 class="text-navy font-heading">About Southern Hummers</h1>
+      <div class="mt-6 space-y-4 text-lg text-gray-600 leading-relaxed">
+        <p>
+          Hi, I'm Matthew. I've always gotten excited seeing hummingbirds in my own yard, and Southern Hummers is where I put what I've learned about bringing them in. It's a free guide for backyard birders in Georgia, Florida, South Carolina, and Alabama, covering feeders, nectar, native plants, migration timing, and the species you're likely to see.
+        </p>
+        <p>
+          The guides lean on trusted sources like the Cornell Lab of Ornithology, Audubon, eBird, and the UGA and UF/IFAS extension services, so you can check anything you read here.
+        </p>
+        <p>
+          I also run <a href="https://www.trappednursery.com/" target="_blank" rel="noopener" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2 transition-colors">Trapped Nursery</a>, a carnivorous plant nursery in Roswell, Georgia that grows pitcher plants, Venus flytraps, and other carnivorous plants from seed. This site is a free side project, and nothing here is selling you anything.
+        </p>
+      </div>
+
+      <h2 class="mt-12 text-navy font-heading text-2xl md:text-3xl">Guides</h2>
+      <ul class="mt-4 space-y-2">
+        {guides.map((guide) => (
+          <li>
+            <a href={guide.href} class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2 transition-colors">
+              {guide.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
