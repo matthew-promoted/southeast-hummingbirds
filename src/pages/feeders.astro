@@ -1,55 +1,233 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { guideCrumbs } from '../lib/urls.mjs';
-import { feeders, cleaningProtocol } from '../data/feeders';
 
 const title = 'Best Hummingbird Feeders 2026 — Ranked by Cleaning';
-const description = 'Best hummingbird feeders for 2026, ranked by how easy they are to clean. Saucer and bottle picks from about $8 to $30 for hot Southeast summers.';
+const description =
+  'Best hummingbird feeders for 2026, ranked by how easy they are to clean. Saucer versus bottle, ant moats, and bee guards for hot Southeast summers.';
+
+const faqs = [
+  {
+    q: 'What is the best type of hummingbird feeder?',
+    a: 'A saucer feeder, also called a basin or tray, is the type the Cornell Lab describes as less likely to drip and fairly bee- and wasp-proof, because the nectar sits below the ports. Project FeederWatch, from the Cornell Lab, calls basin feeders often the best choice for discouraging flying insects. An inverted bottle is reasonable only when a bottle brush can reach every inside surface and the bottle does not leak in the sun. Either way, ease of cleaning comes first. FeederWatch says a feeder you cannot fully scrub will soon grow bacteria, fungi, and other harmful organisms.',
+  },
+  {
+    q: 'Are dishwasher-safe hummingbird feeders better?',
+    a: 'Not by itself. Audubon, the National Wildlife Federation feeder guide, and Clemson Extension say to skip dish soap, because residue can harm hummingbirds or taste bad to them. They tell you to scrub with hot water and a brush. A November 1, 2016 National Wildlife Federation blog described the federation’s catalog hummingbird feeder as having removable, dishwasher-safe parts and a wide-mouth jar. The federation’s shop has since said that catalog was wound down. If a feeder you own is labeled dishwasher safe, follow that label. Those same sources still say soap residue can be harmful, so rinse until none of that film is left. The feature they agree on is a feeder you can take apart and reach with a bottle brush.',
+  },
+  {
+    q: 'What ant repellent is safe for hummingbird feeders?',
+    a: 'Plain water in an ant moat. The Cornell Lab says to fill a built-in center moat, or a small cup on the hanger, with tap water. Do not fill that moat with vegetable oil or petroleum jelly. The Lab says grease can mat feathers, and water works as well. Alabama Cooperative Extension, on September 18, 2019, described oil on the hanging line or in a top reservoir. That conflicts with the Cornell warning, so this guide uses water.',
+  },
+  {
+    q: 'What is the best hummingbird feeder made in the USA?',
+    a: 'Cornell, Audubon, and the Southeast extension services do not rank feeders by where they are made. A November 1, 2016 National Wildlife Federation blog said the catalog feeders it described, including the hummingbird feeder, were made in the USA. The federation’s shop has since said that catalog was wound down, and the post is a product description, not a 2026 test. If you want a feeder made in the United States, read the current maker’s label. Then check the same features: it comes apart, a brush reaches the inside, the parts are red, it does not drip, and the birds will empty it before the nectar spoils in the heat.',
+  },
+  {
+    q: 'Should I leave a hummingbird feeder up for winter Rufous hummingbirds?',
+    a: 'Yes. Leave one feeder up. Audubon says hummingbirds migrate because of day length, not because a feeder is empty, and that late or out-of-range birds can show up into early winter. UGA Extension says to keep at least one feeder up all year. Georgia DNR lists the Rufous Hummingbird as the state’s most common wintering hummingbird and says Ruby-throated Hummingbirds are rare in Georgia past October 31. UF/IFAS Extension in Sumter County notes Rufous and Black-chinned Hummingbirds in Florida in winter. Alabama Extension says the Rufous is seen occasionally and to leave feeders up as long as birds are using them. Change the nectar before it turns cloudy, including on a warm winter afternoon.',
+  },
+];
 
 const schema = {
   '@context': 'https://schema.org',
-  '@graph': feeders.map((feeder) => ({
-    '@type': 'Product',
-    name: feeder.name,
-    description: feeder.whyRecommend,
-    category: 'Hummingbird Feeders',
-    brand: feeder.name.split(' ')[0],
-    offers: {
-      '@type': 'Offer',
-      price: feeder.price,
-      priceCurrency: 'USD',
-      url: feeder.amazonUrl,
-      availability: 'https://schema.org/InStock',
-    },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: feeder.cleaningEase,
-        bestRating: 5,
-        worstRating: 1,
-      },
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Best Hummingbird Feeders 2026, Ranked by Cleaning',
+      description,
       author: {
         '@type': 'Organization',
         name: 'Southeast Hummingbirds',
       },
     },
-  })),
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
 };
 
-const categoryColors: Record<string, { badge: string; border: string }> = {
-  luxury: { badge: 'bg-emerald-brand text-white', border: 'border-emerald-brand/20' },
-  basic: { badge: 'bg-blue-600 text-white', border: 'border-blue-200' },
-  economy: { badge: 'bg-amber-500 text-white', border: 'border-amber-200' },
-};
+const criteria = [
+  {
+    title: 'Easy to take apart and scrub',
+    text: 'Project FeederWatch calls this the most important feature. If a bottle brush cannot reach every inside surface, the feeder will soon grow bacteria, fungi, and other harmful organisms. The Cornell Lab says the fill hole should fit a bottle brush and every crevice should be easy to scrub. The National Wildlife Federation says to pick a feeder you can take apart so the nooks get cleaned.',
+  },
+  {
+    title: 'Saucer, or a bottle that does not leak',
+    text: 'The Cornell Lab says bottle feeders tend to leak in the sun: air trapped in the top expands as it warms and pushes nectar out. That does not happen in tray feeders, and saucers are less likely to drip. In basin feeders, FeederWatch says the sugar water is often too far in for a wasp, while a hummingbird’s tongue still reaches it.',
+  },
+  {
+    title: 'Red parts, not red nectar',
+    text: 'FeederWatch says feeders should have red parts, because flowers pollinated by hummingbirds are often red. Audubon says hummingbirds learn to associate red with nectar, and that red dye is unnecessary. The reddening chemicals could be harmful. Natural nectar is clear. Clemson, UGA, UF/IFAS, and the National Wildlife Federation say the same: color the feeder, not the sugar water.',
+  },
+  {
+    title: 'A water-filled ant moat',
+    text: 'Many saucers have a center moat walled off from the nectar. The Cornell Lab says to fill it with plain tap water. Ants do not cross it. A separate cup on the hanger does the same job for a bottle feeder. Do not fill the moat with vegetable oil or petroleum jelly. The Lab says water works as well, and grease can mat feathers.',
+  },
+  {
+    title: 'Bee guards that do not attract bees',
+    text: 'Alabama Extension says a feeder with a bee guard works best, because too many bees will keep hummingbirds away. The National Wildlife Federation says insect guards can help with wasps. The Cornell Lab adds a warning: bees and wasps are drawn to yellow, so a yellow guard can lure them in. If nectar drips onto the guard, FeederWatch says it attracts wasps instead of stopping them. Clemson says to scrub the guards when you clean the ports.',
+  },
+  {
+    title: 'Only as much nectar as the birds will finish',
+    text: 'The Cornell Lab says the best-sized feeder is one the birds empty every day or two. Sugar water should not sit out more than two or three days, and it should be changed daily in very hot weather. The National Wildlife Federation says to choose a feeder the birds empty in about 2 to 3 days, and that a smaller one is usually better. FeederWatch says smaller feeders waste less unless you have a lot of hummingbirds.',
+  },
+];
 
-function renderStars(count: number): string[] {
-  return Array.from({ length: 5 }, (_, i) => (i < count ? 'filled' : 'empty'));
-}
+const comparison = [
+  {
+    feature: 'How it holds nectar',
+    saucer: 'A shallow dish. Birds feed through ports in the lid.',
+    bottle: 'An inverted bottle or tube. Nectar is held by air pressure in the bottle.',
+  },
+  {
+    feature: 'Leaks in sun and heat',
+    saucer: 'Cornell: the expanding-air leak does not happen in a tray feeder. Saucers are less likely to drip.',
+    bottle: 'Cornell: air in the top expands in direct sun and pushes nectar out of the ports.',
+  },
+  {
+    feature: 'Bees and wasps',
+    saucer: 'Ports on top. Nectar usually sits too low for wasps. Hummingbird tongues still reach it. FeederWatch calls this often the best choice for flying insects.',
+    bottle: 'Often sold with mesh bee guards. Yellow guards can attract bees and wasps. Drips on the guard attract wasps.',
+  },
+  {
+    feature: 'Ants',
+    saucer: 'Often has a center moat. Fill it with plain water, not oil or jelly.',
+    bottle: 'Hang a separate water moat between the hook and the feeder.',
+  },
+  {
+    feature: 'Cleaning',
+    saucer: 'A lid and an open basin. You can see the nectar and reach the dish.',
+    bottle: 'Acceptable only if a bottle brush reaches every inside surface. If it cannot, replace the feeder.',
+  },
+  {
+    feature: 'How much to fill',
+    saucer: 'Usually smaller, so less nectar sits out when few birds are visiting.',
+    bottle: 'A large bottle helps only if the birds empty it before the nectar spoils.',
+  },
+];
+
+const heatSchedule = [
+  {
+    when: 'Above 90°F',
+    action: 'Change the nectar that day.',
+    source: 'Clemson HGIC, March 11, 2021',
+  },
+  {
+    when: 'Over 90°F',
+    action: 'Sugar water may already be spoiled in 2 days or less.',
+    source: 'Project FeederWatch, Cornell Lab',
+  },
+  {
+    when: 'About 80°F',
+    action: 'Scrub with a bottle brush and very hot water, and refill, every 3 days.',
+    source: 'Project FeederWatch, Cornell Lab',
+  },
+  {
+    when: 'Hot weather',
+    action: 'Empty and clean every day or every other day.',
+    source: 'Audubon, November 27, 2017; National Wildlife Federation',
+  },
+  {
+    when: 'Warm weather in Georgia',
+    action: 'Change nectar every 2 to 3 days, or before it turns cloudy.',
+    source: 'UGA Extension, February 16, 2026',
+  },
+  {
+    when: 'Florida heat',
+    action: 'Clean and replace the nectar every 3 to 5 days. Do not use bleach.',
+    source: 'UF/IFAS Extension Sumter County, March 6, 2023',
+  },
+  {
+    when: 'Any week in Alabama',
+    action: 'Rinse with vinegar and hot water at least once a week, even if nectar is left. No detergents.',
+    source: 'Alabama Cooperative Extension, September 18, 2019',
+  },
+  {
+    when: 'Cloudy nectar or black mold',
+    action: 'Dump it and clean the feeder the same day.',
+    source: 'Project FeederWatch; Clemson HGIC',
+  },
+];
+
+const sources = [
+  {
+    name: 'Cornell Lab of Ornithology',
+    detail: '“Feeding Hummingbirds,” All About Birds, April 20, 2009.',
+    href: 'https://www.allaboutbirds.org/news/feeding-hummingbirds/',
+  },
+  {
+    name: 'Cornell Lab of Ornithology',
+    detail: '“How to Deal With Unwanted Yard Visitors,” All About Birds, April 20, 2009. Ant moats, oil, and bee guards.',
+    href: 'https://www.allaboutbirds.org/news/how-to-deal-with-unwanted-yard-visitors-squirrels-cats-rats-insects-hawks-starlings-and-more/',
+  },
+  {
+    name: 'Cornell Lab of Ornithology',
+    detail: '“How do I keep ants out of my hummingbird feeder?” All About Birds, April 1, 2009.',
+    href: 'https://www.allaboutbirds.org/news/how-do-i-keep-ants-out-of-my-hummingbird-feeder/',
+  },
+  {
+    name: 'Project FeederWatch, Cornell Lab',
+    detail: '“Attracting Hummingbirds,” BirdNotes. Cleaning, basin feeders, red parts, and the 80°F and 90°F schedules.',
+    href: 'https://feederwatch.org/wp-content/uploads/2016/02/BirdNotes02-Attracting-Hummingbirds.pdf',
+  },
+  {
+    name: 'National Audubon Society',
+    detail: '“Hummingbird Feeding FAQs,” November 27, 2017. Nectar, red dye, cleaning, and migration.',
+    href: 'https://www.audubon.org/magazine/hummingbird-feeding-faqs',
+  },
+  {
+    name: 'National Wildlife Federation',
+    detail: '“Hummingbird Feeders.” Cleaning, red parts, size, and insect guards.',
+    href: 'https://www.nwf.org/Native-Plant-Habitats/Resources/Tips-Tools-and-Videos/Hummingbird-Feeders',
+  },
+  {
+    name: 'National Wildlife Federation',
+    detail: 'David Mizejewski, “Five Ways to Feed Birds,” November 1, 2016, updated December 16, 2021. Catalog feeder described as dishwasher safe and made in the USA.',
+    href: 'https://blog.nwf.org/2016/11/five-ways-to-feed-birds/',
+  },
+  {
+    name: 'National Wildlife Federation',
+    detail: 'Shop notice that the catalog and online shop were wound down.',
+    href: 'https://www.shopnwf.org/product/dr-jbs-hummingbird-feeder-210000',
+  },
+  {
+    name: 'Clemson University HGIC',
+    detail: 'Barbara H. Smith, “Now Is the Time to Put Out Hummingbird Feeders,” March 11, 2021.',
+    href: 'https://hgic.clemson.edu/17755-2/',
+  },
+  {
+    name: 'UGA Extension',
+    detail: 'Phillip Prichard, Paulding County, “Hummingbirds will be back soon — Are you prepared?” February 16, 2026.',
+    href: 'https://site.extension.uga.edu/paulding/2026/02/hummingbirds-will-be-back-soon-are-you-prepared/',
+  },
+  {
+    name: 'UF/IFAS Extension',
+    detail: 'Lisa Sanderson, Sumter County, “Hummingbirds Flying In,” March 6, 2023.',
+    href: 'https://blogs.ifas.ufl.edu/sumterco/2023/03/06/hummingbirds-flying-in/',
+  },
+  {
+    name: 'Alabama Cooperative Extension System',
+    detail: 'Jim Armstrong and H. Lee Stribling, “Hummingbirds in Alabama,” September 18, 2019.',
+    href: 'https://www.aces.edu/blog/topics/forestry-wildlife/hummingbirds-in-alabama/',
+  },
+  {
+    name: 'Georgia Department of Natural Resources',
+    detail: '“Hummingbirds of Georgia.” Rufous as the most common wintering hummingbird; Ruby-throated rare past October 31.',
+    href: 'https://gadnrle.org/sites/default/files/wrd/pdf/fact-sheets/hummingbirdsofGeorgia.pdf',
+  },
+];
 ---
 
 <BaseLayout title={title} description={description} schema={schema} breadcrumbs={guideCrumbs('Best Feeders', '/feeders/')}>
-  <!-- Breadcrumbs -->
   <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <ol class="flex items-center gap-2 text-sm text-gray-500">
       <li>
@@ -66,7 +244,6 @@ function renderStars(count: number): string[] {
     </ol>
   </nav>
 
-  <!-- Page Header -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 md:pt-12 md:pb-16">
     <div class="max-w-3xl">
       <h1 class="text-navy font-heading">
@@ -74,7 +251,7 @@ function renderStars(count: number): string[] {
         <span class="text-emerald-brand">2026</span>
       </h1>
       <p class="mt-4 text-lg text-gray-600 leading-relaxed">
-        Expert-tested feeder recommendations at every price point, ranked by the factor that matters most.
+        The best hummingbird feeder is the one you will take apart and scrub. The Cornell Lab of Ornithology says the two things that matter most are how easy a feeder is to clean and how large it is. In Georgia, Florida, South Carolina, and Alabama, nectar spoils quickly in the heat, so a feeder the birds empty in a day or two beats a big reservoir left in the sun.
       </p>
       <div class="mt-6 flex items-start gap-3 bg-mint border border-mint-dark rounded-xl p-4">
         <span class="flex-shrink-0 w-10 h-10 bg-emerald-brand/10 rounded-full flex items-center justify-center">
@@ -83,301 +260,249 @@ function renderStars(count: number): string[] {
           </svg>
         </span>
         <div>
-          <p class="font-semibold text-navy">Cleaning ease is the #1 selection criteria.</p>
+          <p class="font-semibold text-navy">For a hot Southeast yard, start with a saucer you can wash.</p>
           <p class="text-sm text-gray-600 mt-1">
-            Nectar ferments quickly in warm southeastern summers. A feeder that's hard to clean is a feeder that won't get cleaned often enough, putting hummingbirds at risk of mold and bacteria.
+            Look for red parts and clear nectar, a moat you fill with water, bee guards that are not yellow, and only as much nectar as the birds will finish before it spoils. This page compares feeder types. It does not rank store models, list prices, or report a hands-on test.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Feeder Cards -->
   <section class="bg-mint py-12 md:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-        {feeders.map((feeder) => {
-          const colors = categoryColors[feeder.category];
-          return (
-            <article class={`bg-white border ${colors.border} rounded-2xl shadow-sm flex flex-col overflow-hidden`}>
-              {/* Category Badge & Name */}
-              <div class="p-6 pb-0">
-                <span class={`inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${colors.badge}`}>
-                  {feeder.categoryLabel}
-                </span>
-                <h2 class="mt-3 text-xl font-heading font-bold text-navy leading-tight">
-                  {feeder.name}
-                </h2>
-              </div>
-
-              {/* Quick Specs */}
-              <div class="px-6 pt-4">
-                <div class="grid grid-cols-3 gap-3 text-center">
-                  <div class="bg-gray-50 rounded-lg py-2 px-1">
-                    <div class="text-lg font-bold text-navy font-heading">{feeder.price}</div>
-                    <div class="text-xs text-gray-500">Price</div>
-                  </div>
-                  <div class="bg-gray-50 rounded-lg py-2 px-1">
-                    <div class="text-lg font-bold text-navy font-heading">{feeder.capacity}</div>
-                    <div class="text-xs text-gray-500">Capacity</div>
-                  </div>
-                  <div class="bg-gray-50 rounded-lg py-2 px-1">
-                    <div class="text-lg font-bold text-navy font-heading">{feeder.ports}</div>
-                    <div class="text-xs text-gray-500">Ports</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Star Ratings */}
-              <div class="px-6 pt-4">
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-sm text-gray-600">Cleaning Ease</span>
-                    <div class="flex gap-0.5">
-                      {renderStars(feeder.cleaningEase).map((star) => (
-                        <svg class={`w-4 h-4 ${star === 'filled' ? 'text-amber-400' : 'text-gray-200'}`} fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      ))}
-                    </div>
-                  </div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-sm text-gray-600">Durability</span>
-                    <div class="flex gap-0.5">
-                      {renderStars(feeder.durability).map((star) => (
-                        <svg class={`w-4 h-4 ${star === 'filled' ? 'text-amber-400' : 'text-gray-200'}`} fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Feature Checklist */}
-              <div class="px-6 pt-4">
-                <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                  <div class="flex items-center gap-1.5">
-                    {feeder.antMoat ? (
-                      <svg class="w-4 h-4 text-emerald-brand flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                      </svg>
-                    ) : (
-                      <svg class="w-4 h-4 text-gray-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
-                      </svg>
-                    )}
-                    <span class={feeder.antMoat ? 'text-gray-700' : 'text-gray-400'}>Ant moat</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    {feeder.beeGuards ? (
-                      <svg class="w-4 h-4 text-emerald-brand flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                      </svg>
-                    ) : (
-                      <svg class="w-4 h-4 text-gray-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
-                      </svg>
-                    )}
-                    <span class={feeder.beeGuards ? 'text-gray-700' : 'text-gray-400'}>Bee guards</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    {feeder.dishwasherSafe ? (
-                      <svg class="w-4 h-4 text-emerald-brand flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                      </svg>
-                    ) : (
-                      <svg class="w-4 h-4 text-gray-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
-                      </svg>
-                    )}
-                    <span class={feeder.dishwasherSafe ? 'text-gray-700' : 'text-gray-400'}>Dishwasher safe</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    {feeder.leakProof === 'yes' ? (
-                      <svg class="w-4 h-4 text-emerald-brand flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                      </svg>
-                    ) : (
-                      <svg class="w-4 h-4 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    )}
-                    <span class={feeder.leakProof === 'yes' ? 'text-gray-700' : 'text-gray-400'}>
-                      {feeder.leakProof === 'yes' ? 'Leak-proof' : feeder.leakProof === 'mostly' ? 'Mostly leak-proof' : 'Can drip'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Why We Recommend It */}
-              <div class="px-6 pt-5">
-                <h3 class="text-sm font-bold text-navy uppercase tracking-wider">Why we recommend it</h3>
-                <p class="mt-2 text-sm text-gray-600 leading-relaxed">{feeder.whyRecommend}</p>
-              </div>
-
-              {/* Key Features */}
-              <div class="px-6 pt-4">
-                <h3 class="text-sm font-bold text-navy uppercase tracking-wider">Key Features</h3>
-                <ul class="mt-2 space-y-1.5">
-                  {feeder.keyFeatures.map((feature) => (
-                    <li class="flex items-start gap-2 text-sm text-gray-600">
-                      <svg class="w-4 h-4 text-emerald-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Considerations */}
-              {feeder.considerations && feeder.considerations.length > 0 && (
-                <div class="px-6 pt-4">
-                  <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider">Considerations</h3>
-                  <ul class="mt-2 space-y-1.5">
-                    {feeder.considerations.map((consideration) => (
-                      <li class="flex items-start gap-2 text-sm text-gray-500">
-                        <svg class="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <span>{consideration}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* Best For + CTA (pushed to bottom) */}
-              <div class="mt-auto px-6 pt-5 pb-6 space-y-4">
-                <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3">
-                  <p class="text-sm">
-                    <span class="font-bold text-emerald-brand">Best for:</span>
-                    <span class="text-gray-700"> {feeder.bestFor}</span>
-                  </p>
-                </div>
-                <a
-                  href={feeder.amazonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  class="flex items-center justify-center gap-2 w-full bg-emerald-brand hover:bg-emerald-dark text-white font-semibold py-3 px-4 rounded-xl transition-colors"
-                >
-                  View on Amazon
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-          );
-        })}
+      <div class="max-w-3xl">
+        <h2 class="text-navy font-heading">What makes a hummingbird feeder good</h2>
+        <p class="mt-3 text-gray-600 leading-relaxed">
+          Project FeederWatch, from the Cornell Lab, says ease of cleaning is the most important feature, because an unreachable feeder grows bacteria and mold. Size is the other Cornell criterion. The rest of the list is how that feeder holds up to ants, wasps, and a Southeast summer.
+        </p>
       </div>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {criteria.map((item, i) => (
+          <article class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+            <div class="w-10 h-10 bg-emerald-brand/10 rounded-full flex items-center justify-center text-emerald-brand font-heading font-bold text-lg mb-4">{i + 1}</div>
+            <h3 class="font-heading font-bold text-navy text-lg">{item.title}</h3>
+            <p class="mt-2 text-gray-600 text-sm leading-relaxed">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 max-w-3xl text-sm text-gray-600 leading-relaxed">
+        A feeder supplements flowers. Audubon calls native plants the best nectar source. The <a href="/native-plants/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">native plant guide</a> covers Southeast species that bloom while the birds are here. The recipe is 1 part white sugar to 4 parts water, with no dye. Details are in the <a href="/nectar/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">nectar guide</a>.
+      </p>
     </div>
   </section>
 
-  <!-- Cleaning Protocol -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="text-navy font-heading">Cleaning Protocol</h2>
-      <p class="mt-3 text-gray-600 text-lg">
-        A clean feeder is a safe feeder. Follow this schedule to keep your hummingbirds healthy.
+    <div class="max-w-3xl">
+      <h2 class="text-navy font-heading">Saucer versus inverted bottle</h2>
+      <p class="mt-3 text-gray-600 leading-relaxed">
+        The Cornell Lab describes two common designs: a saucer, also called a basin or tray, and an inverted bottle or tube. “Feeding Hummingbirds” (April 20, 2009) and the FeederWatch hummingbird note are the basis for this table. Neither source publishes a product ranking.
+      </p>
+    </div>
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
+      <table class="w-full text-left min-w-[40rem]">
+        <caption class="sr-only">Saucer and inverted-bottle hummingbird feeders compared by leaks, insects, cleaning, and capacity</caption>
+        <thead>
+          <tr class="bg-navy text-white">
+            <th scope="col" class="px-6 py-4 text-sm font-heading font-bold uppercase tracking-wider">Feature</th>
+            <th scope="col" class="px-6 py-4 text-sm font-heading font-bold uppercase tracking-wider">Saucer, basin, or tray</th>
+            <th scope="col" class="px-6 py-4 text-sm font-heading font-bold uppercase tracking-wider">Inverted bottle or tube</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {comparison.map((row, i) => (
+            <tr class={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+              <th scope="row" class="px-6 py-4 text-sm font-semibold text-navy align-top">{row.feature}</th>
+              <td class="px-6 py-4 text-sm text-gray-700 align-top">{row.saucer}</td>
+              <td class="px-6 py-4 text-sm text-gray-700 align-top">{row.bottle}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 max-w-3xl text-sm text-gray-600 leading-relaxed">
+      The Cornell Lab also says more feeders usually beat one larger feeder. Four tiny feeders with one port each, set around the house, can serve more birds than one feeder with eight ports, because hummingbirds guard a feeding spot. Where to hang them is in the <a href="/feeder-placement/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">placement guide</a>.
+    </p>
+  </section>
+
+  <section class="bg-mint py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-navy font-heading">What to check before you buy</h2>
+        <p class="mt-3 text-gray-600 leading-relaxed">
+          UGA Extension’s advice is short: choose a feeder that is easy to clean and does not drip. Use that as the pass-fail test, then check the details below. Country of manufacture is not one of the published criteria. If you want a feeder made in the United States, read the label, then apply this list anyway.
+        </p>
+      </div>
+      <ol class="mt-8 max-w-3xl space-y-4">
+        <li class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+          <h3 class="font-heading font-bold text-navy text-lg">1. Take it apart in the aisle</h3>
+          <p class="mt-2 text-gray-600 text-sm leading-relaxed">The lid and base should come apart, and a brush should reach the ports. The National Wildlife Federation says to pick a feeder you can take apart so you can clean the nooks. If a bottle brush cannot reach the inside, FeederWatch says that feeder will soon grow bacteria and mold.</p>
+        </li>
+        <li class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+          <h3 class="font-heading font-bold text-navy text-lg">2. You can see the nectar</h3>
+          <p class="mt-2 text-gray-600 text-sm leading-relaxed">FeederWatch says to discard the solution as soon as the water is cloudy or black mold shows. You need to be able to see the nectar to catch that.</p>
+        </li>
+        <li class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+          <h3 class="font-heading font-bold text-navy text-lg">3. Red on the feeder, nothing red in the nectar</h3>
+          <p class="mt-2 text-gray-600 text-sm leading-relaxed">UGA Extension says hummingbirds do not prefer red nectar to clear nectar. They are attracted to red feeder parts. Skip commercial mixes that include dye. The <a href="/nectar/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">nectar guide</a> has the ratio and the sweeteners to leave out, including honey.</p>
+        </li>
+        <li class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+          <h3 class="font-heading font-bold text-navy text-lg">4. A moat, or a place to hang one</h3>
+          <p class="mt-2 text-gray-600 text-sm leading-relaxed">A built-in moat is convenient. A bottle feeder needs a separate water cup on the hanger. The Cornell Lab says to use tap water in either one. Steps for ants, bees, and wasps are in the <a href="/pest-control/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">pest-control guide</a>.</p>
+        </li>
+        <li class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+          <h3 class="font-heading font-bold text-navy text-lg">5. Match the fill to the weather, not the bottle</h3>
+          <p class="mt-2 text-gray-600 text-sm leading-relaxed">The Cornell Lab says sugar water should not sit out more than two or three days, and it should be changed daily in very hot weather. If nectar is still in the feeder after that, it has been out too long. A smaller feeder is easier to finish inside that window. The same article says four tiny feeders can serve more birds than one large one, because hummingbirds guard a feeding spot.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <div class="max-w-3xl">
+      <h2 class="text-navy font-heading">Southeast heat, ants, wasps, and winter</h2>
+      <p class="mt-3 text-gray-600 leading-relaxed">
+        Hang the feeder out of full sun, somewhere you can reach it. Clemson Extension horticulturist Barbara H. Smith hangs feeders in the shade to limit leaks and slow mold. The Cornell Lab says direct sun spoils the sugar water and is what makes bottle feeders leak. In Georgia, Florida, South Carolina, and Alabama, use the hot-weather row once the afternoons are hot, and the 90°F row once the thermometer gets there.
       </p>
     </div>
 
-    <div class="mt-10 max-w-4xl mx-auto">
-      <div class="overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
-        <table class="w-full text-left">
-          <thead>
-            <tr class="bg-navy text-white">
-              <th class="px-6 py-4 text-sm font-heading font-bold uppercase tracking-wider">Frequency</th>
-              <th class="px-6 py-4 text-sm font-heading font-bold uppercase tracking-wider">Task</th>
-              <th class="px-6 py-4 text-sm font-heading font-bold uppercase tracking-wider">Method</th>
+    <h3 class="mt-10 text-navy font-heading text-xl">How often nectar spoils</h3>
+    <p class="mt-3 max-w-3xl text-gray-600 leading-relaxed">
+      The published intervals do not match. In a heat wave, use the shorter one. Above 90°F, Clemson says to change the nectar that day, and FeederWatch says it may already be spoiled in two days. UF/IFAS in Sumter County allows 3 to 5 days in Florida heat, which is longer. If the nectar is cloudy, do not wait for the end of the interval.
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
+      <table class="w-full text-left min-w-[40rem]">
+        <caption class="sr-only">How often to change hummingbird nectar, by weather, with the source of each interval</caption>
+        <thead>
+          <tr class="bg-navy text-white">
+            <th scope="col" class="px-6 py-4 text-sm font-heading font-bold uppercase tracking-wider">Conditions</th>
+            <th scope="col" class="px-6 py-4 text-sm font-heading font-bold uppercase tracking-wider">Change the nectar and clean</th>
+            <th scope="col" class="px-6 py-4 text-sm font-heading font-bold uppercase tracking-wider">Source</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {heatSchedule.map((row, i) => (
+            <tr class={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+              <th scope="row" class="px-6 py-4 text-sm font-semibold text-navy align-top">{row.when}</th>
+              <td class="px-6 py-4 text-sm text-gray-700 align-top">{row.action}</td>
+              <td class="px-6 py-4 text-sm text-gray-600 align-top">{row.source}</td>
             </tr>
-          </thead>
-          <tbody class="divide-y divide-gray-100">
-            {cleaningProtocol.map((step, i) => (
-              <tr class={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                <td class="px-6 py-4 text-sm font-semibold text-navy whitespace-nowrap">{step.frequency}</td>
-                <td class="px-6 py-4 text-sm text-gray-700">{step.task}</td>
-                <td class="px-6 py-4 text-sm text-gray-600">{step.method}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
     </div>
+    <p class="mt-4 max-w-3xl text-sm text-gray-600 leading-relaxed">
+      Audubon says every three days in temperate weather and twice a week when it is cooler. Clean again whenever the birds empty the feeder. The <a href="/blog/how-to-clean-a-moldy-hummingbird-feeder/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">moldy-feeder post</a> puts the vinegar and bleach instructions side by side, because those ratios do not agree.
+    </p>
+
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <article class="border border-gray-100 rounded-2xl p-6 shadow-sm">
+        <h3 class="font-heading font-bold text-navy text-lg">Ants</h3>
+        <p class="mt-2 text-gray-600 text-sm leading-relaxed">
+          The safe barrier is water in a moat. The Cornell Lab says ants cannot cross it, and not to fill the moat with vegetable oil or petroleum jelly. FeederWatch also mentions a dab of petroleum jelly on the hanging wire, kept where feathers cannot touch it. Alabama Extension (September 18, 2019) describes oil on the line or in a top reservoir. Those instructions conflict. Use water. The <a href="/pest-control/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">pest-control guide</a> covers moats in more detail.
+        </p>
+      </article>
+      <article class="border border-gray-100 rounded-2xl p-6 shadow-sm">
+        <h3 class="font-heading font-bold text-navy text-lg">Bees and wasps</h3>
+        <p class="mt-2 text-gray-600 text-sm leading-relaxed">
+          A saucer is the Cornell Lab’s better defense, because the nectar sits below the ports. Bee guards help on a bottle feeder if they are not yellow and the feeder is not dripping. Clemson says shade slows leaks and mold. FeederWatch says nectar that drips onto a bee guard attracts wasps. If insects are in the nectar, Audubon says to clean the feeder right away.
+        </p>
+      </article>
+      <article class="border border-gray-100 rounded-2xl p-6 shadow-sm">
+        <h3 class="font-heading font-bold text-navy text-lg">Winter Rufous</h3>
+        <p class="mt-2 text-gray-600 text-sm leading-relaxed">
+          Leave one feeder up. Audubon says a stocked feeder does not stop migration. UGA Extension says to keep at least one up all year. Georgia DNR calls the Rufous the most common wintering hummingbird in the state. Ruby-throated Hummingbirds are rare in Georgia past October 31. UF/IFAS notes Rufous and Black-chinned Hummingbirds in Florida in winter, and Alabama Extension says the Rufous shows up occasionally.
+        </p>
+      </article>
+    </div>
+    <p class="mt-4 max-w-3xl text-sm text-gray-600 leading-relaxed">
+      When to hang the first feeder is in <a href="/blog/when-to-put-out-hummingbird-feeders/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">when to put out hummingbird feeders</a>. Winter care, including a freeze, is in <a href="/blog/leave-hummingbird-feeder-up-winter-southeast/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">leaving a feeder up in a Southeast winter</a>. A December bird in Georgia is covered in <a href="/blog/hummingbird-georgia-feeder-december-rufous/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">the Rufous identification post</a>.
+    </p>
   </section>
 
-  <!-- Never Use -->
   <section class="bg-mint py-12 md:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mx-auto">
-        <div class="bg-white rounded-2xl border border-ruby/10 shadow-sm overflow-hidden">
+        <h2 class="text-navy font-heading text-center">How to clean it</h2>
+        <p class="mt-3 text-gray-600 text-lg text-center">
+          Clemson says to clean the feeder each time you change the solution. The National Wildlife Federation says to clean it every time you refill it. Hot water and a bottle brush are the tools FeederWatch, Clemson, and the National Wildlife Federation name.
+        </p>
+        <div class="mt-8 bg-white rounded-2xl border border-ruby/10 shadow-sm overflow-hidden">
           <div class="bg-ruby/5 border-b border-ruby/10 px-6 py-4">
-            <h2 class="text-ruby font-heading text-xl flex items-center gap-2">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
-              </svg>
-              Never Use These to Clean Feeders
-            </h2>
+            <h3 class="text-ruby font-heading text-xl">Skip dish soap</h3>
           </div>
-          <div class="p-6">
-            <ul class="space-y-4">
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-ruby flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-                <div>
-                  <span class="font-semibold text-navy">Dish soap</span>
-                  <p class="text-sm text-gray-600 mt-0.5">Soap residue can harm hummingbirds, even in small amounts. Hot water and a brush are all you need.</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-ruby flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-                <div>
-                  <span class="font-semibold text-navy">Scented cleaners</span>
-                  <p class="text-sm text-gray-600 mt-0.5">Chemical fragrances leave residue and can deter birds from feeding.</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-ruby flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-                <div>
-                  <span class="font-semibold text-navy">Abrasive scrubbers on plastic</span>
-                  <p class="text-sm text-gray-600 mt-0.5">Scratches in plastic create grooves where bacteria and mold can hide and thrive.</p>
-                </div>
-              </li>
-            </ul>
+          <div class="p-6 space-y-4 text-sm text-gray-600 leading-relaxed">
+            <p>Audubon’s feeding FAQ (November 27, 2017) says to avoid dish soap because it can leave harmful residue. Use hot tap water and hydrogen peroxide, or a weak vinegar solution. The FAQ does not give a dilution. The National Wildlife Federation says the same about soap, and uses hot water plus a weak vinegar solution for a regular scrub.</p>
+            <p>Clemson says a soap film tastes bad to hummingbirds and could be harmful. Smith’s March 11, 2021 note uses 1 part vinegar to 2 parts water and a bottle brush, then a thorough rinse, including the port guards. The National Wildlife Federation uses that same 1:2 vinegar soak for a few hours when you see mold. FeederWatch says to soak the empty feeder for one hour in a weak vinegar solution at least once a month, and right away if you see black mold.</p>
+            <p>Bleach advice does not match. UGA Extension soaks feeders in 1 part bleach or white vinegar to 10 parts water and says to rinse thoroughly. UF/IFAS in Sumter County says not to use bleach. Follow one of those guides. Do not mix the ratios. Clemson also warns that cloudy or moldy sugar water can cause a fungal infection on a hummingbird’s tongue. The <a href="/blog/how-to-clean-a-moldy-hummingbird-feeder/" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">cleaning post</a> lists each mix with its source.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sources -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-navy font-heading text-xl">Sources</h2>
-      <ul class="mt-4 space-y-2 text-sm text-gray-600">
-        <li>
-          <a href="https://nationalzoo.si.edu" target="_blank" rel="noopener noreferrer" class="text-emerald-brand hover:text-emerald-dark transition-colors underline">
-            Smithsonian National Zoo
-          </a> &mdash; Hummingbird feeder cleaning protocols
-        </li>
-        <li>
-          <a href="https://bobvila.com/articles/best-hummingbird-feeders/" target="_blank" rel="noopener noreferrer" class="text-emerald-brand hover:text-emerald-dark transition-colors underline">
-            Bob Vila
-          </a> &mdash; Product testing and reviews
-        </li>
-        <li>
-          <a href="https://thespruce.com/best-hummingbird-feeders" target="_blank" rel="noopener noreferrer" class="text-emerald-brand hover:text-emerald-dark transition-colors underline">
-            The Spruce
-          </a> &mdash; Expert feeder comparison and testing
-        </li>
-      </ul>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16" aria-labelledby="faq-heading">
+    <div class="max-w-3xl">
+      <h2 id="faq-heading" class="text-navy font-heading">Frequently asked questions</h2>
+      <dl class="mt-6 space-y-4">
+        {faqs.map((item) => (
+          <div class="bg-mint rounded-2xl p-6">
+            <dt class="font-heading font-bold text-navy text-lg">{item.q}</dt>
+            <dd class="mt-2 text-gray-600 leading-relaxed">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="bg-mint py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-navy font-heading text-xl">Sources</h2>
+        <ul class="mt-4 space-y-3 text-sm text-gray-600">
+          {sources.map((source) => (
+            <li>
+              <a href={source.href} target="_blank" rel="noopener noreferrer" class="text-emerald-brand hover:text-emerald-dark underline underline-offset-2">{source.name}</a>
+              <span> — {source.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy text-white py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading text-center text-white">Related guides</h2>
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <a href="/nectar/" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+          <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-light transition-colors">Nectar recipe</h3>
+          <p class="mt-2 text-white/60 text-sm">4 parts water to 1 part white sugar, and the ingredients that do not belong in a feeder.</p>
+        </a>
+        <a href="/feeder-placement/" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+          <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-light transition-colors">Feeder placement</h3>
+          <p class="mt-2 text-white/60 text-sm">Shade, windows, and what to do when one male guards the feeder.</p>
+        </a>
+        <a href="/pest-control/" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+          <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-light transition-colors">Ants, bees, and wasps</h3>
+          <p class="mt-2 text-white/60 text-sm">Water moats and feeder design, without putting anything harmful on the feeder.</p>
+        </a>
+      </div>
+      <h2 class="font-heading text-center text-white mt-12">From the blog</h2>
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <a href="/blog/how-to-clean-a-moldy-hummingbird-feeder/" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+          <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-light transition-colors">Cleaning a moldy feeder</h3>
+          <p class="mt-2 text-white/60 text-sm">Vinegar and bleach ratios from Clemson, UGA, UF/IFAS, Audubon, and FeederWatch.</p>
+        </a>
+        <a href="/blog/leave-hummingbird-feeder-up-winter-southeast/" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+          <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-light transition-colors">Leave a feeder up in winter</h3>
+          <p class="mt-2 text-white/60 text-sm">Why a stocked feeder does not stop migration, and what to do if the nectar freezes.</p>
+        </a>
+        <a href="/blog/hummingbird-georgia-feeder-december-rufous/" class="group block bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+          <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-light transition-colors">A Georgia feeder in December</h3>
+          <p class="mt-2 text-white/60 text-sm">Why that bird is often a Rufous, and how to tell it from a Ruby-throated.</p>
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
