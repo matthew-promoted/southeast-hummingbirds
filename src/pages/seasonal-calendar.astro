@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { postHref } from '../lib/blog';
 import { guideCrumbs } from '../lib/urls.mjs';
 import { seasonalCalendar } from '../data/calendar';
 
@@ -80,6 +81,11 @@ const sources = [
     <div class="max-w-3xl">
       <h1 class="text-navy font-heading">Hummingbird Seasonal Calendar</h1>
       <p class="mt-2 text-gray-500 text-lg">Month-by-month guide to activity, feeding, and maintenance in the Southeast US.</p>
+      <p class="mt-4 text-gray-600 leading-relaxed">
+        In spring, hang the feeder on last year's hook.
+        <a href={postHref('do-hummingbirds-come-back-to-same-feeder')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">Some hummingbirds come back to the same feeder</a>
+        after the winter.
+      </p>
       <p id="current-month-banner" hidden class="mt-4 text-lg">
         <a
           id="current-month-link"
@@ -238,6 +244,10 @@ const sources = [
               sources during their exhausting journey south. A hummingbird that is still visiting your feeder in late
               October is not "confused" &mdash; it is fueling up for a long flight and needs every calorie it can get.
             </p>
+            <p>
+              <a href={postHref('leave-hummingbird-feeder-up-winter-southeast')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">Leaving one feeder up through a Southeast winter</a>
+              does not change that schedule. It can feed a late migrant, or a western hummingbird already spending the cold months here.
+            </p>
           </div>
         </div>
       </div>
@@ -269,6 +279,10 @@ const sources = [
               In coastal Georgia, Florida, and southern South Carolina, consider leaving one or two feeders up
               all winter. Overwintering hummingbirds are reported every year, and your feeder could be a
               lifeline during cold snaps.
+            </p>
+            <p>
+              A hummingbird still visiting in December is often a Rufous.
+              <a href={postHref('hummingbird-georgia-feeder-december-rufous')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">How to tell a winter Rufous from a Ruby-throated Hummingbird</a>.
             </p>
           </div>
         </div>

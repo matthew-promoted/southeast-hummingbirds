@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { postHref } from '../lib/blog';
 import { guideCrumbs } from '../lib/urls.mjs';
 
 const schema = {
@@ -385,7 +386,11 @@ const productRecommendations = [
         <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
           <div class="w-10 h-10 bg-emerald-brand/10 rounded-full flex items-center justify-center text-emerald-brand font-heading font-bold text-lg mb-4">1</div>
           <h3 class="font-heading font-bold text-navy text-base">Keep feeders clean</h3>
-          <p class="mt-2 text-gray-600 text-sm leading-relaxed">Wipe down the exterior after every refill. Sticky residue on the outside is the biggest attractor for all insects.</p>
+          <p class="mt-2 text-gray-600 text-sm leading-relaxed">
+            Wipe down the exterior after every refill. Sticky residue on the outside is the biggest attractor for all insects.
+            If ants or bees are already in the nectar,
+            <a href={postHref('how-to-clean-a-moldy-hummingbird-feeder')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">dump it and scrub the feeder the same way you would for black mold</a>.
+          </p>
         </div>
         <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
           <div class="w-10 h-10 bg-emerald-brand/10 rounded-full flex items-center justify-center text-emerald-brand font-heading font-bold text-lg mb-4">2</div>

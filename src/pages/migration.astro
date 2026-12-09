@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { postHref } from '../lib/blog';
 import { guideCrumbs } from '../lib/urls.mjs';
 import { regions } from '../data/migration';
 
@@ -226,6 +227,10 @@ const schema = {
           (4:1 water to sugar ratio). Scouts will find it and attract more birds. Increase the number of
           feeders as the season progresses.
         </p>
+        <p class="mt-2 text-gray-600 leading-relaxed text-sm">
+          Some of those early birds are last year's visitors.
+          <a href={postHref('do-hummingbirds-come-back-to-same-feeder')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">Banded hummingbirds have returned to the same Southeast yards</a>.
+        </p>
       </div>
       <div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-6">
         <h3 class="text-lg font-heading font-bold text-navy">Fall Feeder Strategy</h3>
@@ -234,6 +239,11 @@ const schema = {
           leaving feeders up does <strong>not</strong> prevent hummingbirds from migrating. In fact, late
           feeders can be a lifeline for exhausted stragglers.
         </p>
+        <p class="mt-2 text-gray-600 leading-relaxed text-sm">
+          See whether you should
+          <a href={postHref('leave-hummingbird-feeder-up-winter-southeast')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">leave a hummingbird feeder up in winter</a>,
+          including what to do if the nectar freezes.
+        </p>
       </div>
       <div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-6">
         <h3 class="text-lg font-heading font-bold text-navy">Winter Visitors</h3>
@@ -241,6 +251,10 @@ const schema = {
           Consider keeping one feeder up through winter, especially along the Gulf Coast and in South
           Florida. Rufous, Black-chinned, and Calliope Hummingbirds are rare but regular winter visitors
           to the Southeast. See our <a href="/species/" class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">Species Guide</a> for identification help.
+        </p>
+        <p class="mt-2 text-gray-600 leading-relaxed text-sm">
+          A hummingbird at a Georgia feeder in December is usually a Rufous.
+          <a href={postHref('hummingbird-georgia-feeder-december-rufous')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">How to tell it from a Ruby-throated Hummingbird</a>.
         </p>
       </div>
       <div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-6">

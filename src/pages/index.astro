@@ -3,7 +3,24 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HummingbirdStatus from '../components/HummingbirdStatus.tsx';
 import NectarCalculator from '../components/NectarCalculator.tsx';
+import { formatBlogDate, getBlogPosts, postHref } from '../lib/blog';
 import heroImage from '../images/hero-garden.png';
+
+const latestPosts = (await getBlogPosts({ includeDrafts: false }))
+  .filter((post) => {
+    const now = new Date();
+    const endOfTodayUtc = Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate(),
+      23,
+      59,
+      59,
+      999,
+    );
+    return post.data.pubDate.getTime() <= endOfTodayUtc;
+  })
+  .slice(0, 4);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -213,6 +230,37 @@ const guides = [
       </div>
     </div>
   </section>
+
+  {latestPosts.length > 0 && (
+    <section class="bg-mint py-12 md:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-navy font-heading text-center">Latest from the blog</h2>
+        <ul class="mt-8 max-w-2xl mx-auto bg-white border border-gray-100 rounded-2xl shadow-sm divide-y divide-gray-100">
+          {latestPosts.map((post) => (
+            <li class="px-6 py-4">
+              <time datetime={post.data.pubDate.toISOString()} class="text-sm text-gray-500">
+                {formatBlogDate(post.data.pubDate)}
+              </time>
+              <a
+                href={postHref(post.id)}
+                class="mt-1 block font-heading font-bold text-navy hover:text-emerald-brand transition-colors"
+              >
+                {post.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 text-center">
+          <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-emerald-brand hover:text-emerald-dark transition-colors">
+            All posts
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </p>
+      </div>
+    </section>
+  )}
 
   <!-- More Guides -->
   <section class="bg-navy text-white py-16 md:py-24">
