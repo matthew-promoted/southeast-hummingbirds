@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { postHref } from '../lib/blog';
 import { guideCrumbs } from '../lib/urls.mjs';
 import SpeciesPhoto from '../components/SpeciesPhoto.astro';
 import PhotoCredit from '../components/PhotoCredit.astro';
@@ -187,6 +188,8 @@ const rareCardSizes = '(min-width: 768px) 22rem, 100vw';
         While the Ruby-throated Hummingbird is the only breeding species in the eastern US, several western
         species occasionally overwinter in the Southeast, primarily from November through March. Keeping a
         feeder up through winter increases your chance of spotting one of these uncommon visitors.
+        <a href={postHref('leave-hummingbird-feeder-up-winter-southeast')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">Leaving one feeder up through the winter</a>
+        will not hold Ruby-throated Hummingbirds back.
       </p>
     </div>
 
@@ -350,6 +353,7 @@ const rareCardSizes = '(min-width: 768px) 22rem, 100vw';
                 Rufous Hummingbirds have distinctive warm orange-brown coloring on the back, flanks, and tail.
                 No other Southeast hummingbird shows this much rufous. If you see a hummingbird with obvious
                 orange or rust coloring, especially in winter, it is very likely a Rufous.
+                See <a href={postHref('hummingbird-georgia-feeder-december-rufous')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">how the back, flanks, and tail separate a December Rufous from a Ruby-throated</a>.
               </p>
             </div>
           </div>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { postHref } from '../lib/blog';
 import { guideCrumbs } from '../lib/urls.mjs';
 
 const schema = {
@@ -279,6 +280,11 @@ const seasonalAdjustments = [
       <p class="mt-4 text-gray-600 leading-relaxed">
         Hummingbirds have exceptional spatial memory. They remember exactly where every food source is and return to the same spots year after year. This is great for loyalty, but it means moving a feeder requires patience.
       </p>
+      <p class="mt-4 text-gray-600 leading-relaxed">
+        Some of those birds are the same individuals.
+        <a href={postHref('do-hummingbirds-come-back-to-same-feeder')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">Banded hummingbirds have been caught again at the same Southeast feeders</a>
+        in a later year, so leave last year's hook in place when you can.
+      </p>
 
       <div class="mt-8 space-y-4">
         <div class="flex items-start gap-4">
@@ -336,6 +342,12 @@ const seasonalAdjustments = [
           </tbody>
         </table>
       </div>
+      <p class="mt-6 text-center text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        The winter bird you are most likely to see is a Rufous.
+        <a href={postHref('hummingbird-georgia-feeder-december-rufous')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">How to tell a Rufous from a Ruby-throated at the feeder</a>.
+        If a freeze sends the feeder indoors,
+        <a href={postHref('leave-hummingbird-feeder-up-winter-southeast')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">hang fresh nectar again before the birds wake up</a>.
+      </p>
     </div>
   </section>
 

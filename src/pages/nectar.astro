@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { postHref } from '../lib/blog';
 import { guideCrumbs } from '../lib/urls.mjs';
 import NectarCalculator from '../components/NectarCalculator.tsx';
 import NectarFreshness from '../components/NectarFreshness.tsx';
@@ -424,6 +425,11 @@ const instructions = [
                 </li>
               ))}
             </ul>
+            <p class="mt-4 text-sm text-gray-600 leading-relaxed">
+              If you see black mold,
+              <a href={postHref('how-to-clean-a-moldy-hummingbird-feeder')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">empty the feeder, scrub every surface a brush can reach, and refill it</a>
+              the same day.
+            </p>
           </div>
         </div>
         <div>
