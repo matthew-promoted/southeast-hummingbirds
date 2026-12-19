@@ -7,8 +7,8 @@ import { seasonalCalendar } from '../data/calendar';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Hummingbird Seasonal Calendar for the Southeast US',
-  description: 'A month-by-month hummingbird calendar for Georgia, Florida, South Carolina, and Alabama. When to hang feeders, how often to clean, and when birds are active.',
+  headline: 'When Is Hummingbird Season? Southeast Calendar by Month',
+  description: 'Hummingbird season in the Southeast runs from early scouts in South Florida and south Georgia in February to late migration in October. See what happens each month in GA, FL, SC, and AL.',
   author: {
     '@type': 'Organization',
     name: 'Southeast Hummingbirds',
@@ -54,8 +54,8 @@ const sources = [
 ---
 
 <BaseLayout
-  title="Hummingbird Seasonal Calendar for the Southeast US"
-  description="A month-by-month hummingbird calendar for Georgia, Florida, South Carolina, and Alabama. When to hang feeders, how often to clean, and when birds are active."
+  title="When Is Hummingbird Season? Southeast Calendar by Month"
+  description="Hummingbird season in the Southeast runs from early scouts in South Florida and south Georgia in February to late migration in October. See what happens each month in GA, FL, SC, and AL."
   schema={schema}
   breadcrumbs={guideCrumbs('Seasonal Calendar', '/seasonal-calendar/')}
 >
@@ -85,6 +85,10 @@ const sources = [
         In spring, hang the feeder on last year's hook.
         <a href={postHref('do-hummingbirds-come-back-to-same-feeder')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">Some hummingbirds come back to the same feeder</a>
         after the winter.
+        Regional arrival and departure dates are in the
+        <a href="/migration/" class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">migration timing guide</a>,
+        and bloom timing for nectar plants is in the
+        <a href="/native-plants/" class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">native plant guide</a>.
       </p>
       <p id="current-month-banner" hidden class="mt-4 text-lg">
         <a

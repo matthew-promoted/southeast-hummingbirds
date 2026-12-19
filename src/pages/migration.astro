@@ -7,8 +7,8 @@ import { regions } from '../data/migration';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Alabama Hummingbird Migration: When Birds Fly South',
-  description: 'Yes. Most Ruby-throated Hummingbirds fly south for winter. See arrival and departure dates for Alabama, Georgia, Florida, and South Carolina.',
+  headline: 'When Do Hummingbirds Return to Georgia, SC, AL & FL?',
+  description: 'When hummingbirds return and leave in Georgia, South Carolina, Alabama, and Florida. South Florida sees the first arrivals in mid-February, and the north Georgia and north Alabama mountains in late March to early April.',
   author: {
     '@type': 'Organization',
     name: 'Southeast Hummingbirds',
@@ -17,8 +17,8 @@ const schema = {
 ---
 
 <BaseLayout
-  title="Alabama Hummingbird Migration: When Birds Fly South"
-  description="Yes. Most Ruby-throated Hummingbirds fly south for winter. See arrival and departure dates for Alabama, Georgia, Florida, and South Carolina."
+  title="When Do Hummingbirds Return to Georgia, SC, AL & FL?"
+  description="When hummingbirds return and leave in Georgia, South Carolina, Alabama, and Florida. South Florida sees the first arrivals in mid-February, and the north Georgia and north Alabama mountains in late March to early April."
   schema={schema}
   breadcrumbs={guideCrumbs('Migration Timing', '/migration/')}
 >
@@ -53,6 +53,8 @@ const schema = {
       <p class="mt-4 text-gray-600 leading-relaxed">
         Timing varies significantly by latitude and proximity to the coast. Use the table below to find when
         hummingbirds typically arrive and depart in your specific area of Georgia, Florida, South Carolina, or Alabama.
+        Florida arrival timing is covered in
+        <a href={postHref('when-do-hummingbirds-arrive-in-florida')} class="text-emerald-brand hover:text-emerald-dark font-medium underline decoration-emerald-brand/30 underline-offset-2 transition-colors">when hummingbirds arrive in Florida</a>.
       </p>
     </div>
   </section>
